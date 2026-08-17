@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent 产品架构蓝图</title>
+<style>
+  :root{
+    --red:#e1251b;--red2:#ff4d45;--navy:#081b3a;--navy2:#102b57;
+    --blue:#2f6bff;--cyan:#18bde0;--ink:#14213a;--muted:#60708d;
+    --line:#dce5f2;--paper:#f5f8fc;--white:#fff;--green:#17a673;--amber:#f59e0b;
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:#dfe6ef;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .deck{padding:28px 0 70px}
+  .slide{position:relative;width:min(94vw,1440px);aspect-ratio:16/9;margin:0 auto 28px;background:var(--white);overflow:hidden;box-shadow:0 18px 60px rgba(7,25,55,.16);page-break-after:always}
+  .slide:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--red)}
+  .inner{height:100%;padding:5.1% 5.7% 4.2%;position:relative;z-index:2;display:flex;flex-direction:column}
+  .topline{position:absolute;left:5.7%;right:5.7%;top:3.5%;height:1px;background:linear-gradient(90deg,var(--red),#dce5f2 20%,#dce5f2)}
+  .eyebrow{font-size:clamp(11px,1vw,15px);font-weight:800;letter-spacing:.16em;color:var(--red);text-transform:uppercase}
+  h1,h2,h3,p{margin:0} h2{font-size:clamp(26px,3vw,46px);line-height:1.15;color:var(--navy);letter-spacing:-.03em;margin-top:.7%}
+  h2 em{font-style:normal;color:var(--red)}
+  .lead{font-size:clamp(13px,1.25vw,19px);color:var(--muted);line-height:1.7;margin-top:1%;max-width:90%}
+  .page{position:absolute;right:5.7%;bottom:3.2%;font:700 clamp(10px,.9vw,13px)/1 "Segoe UI";color:#9aabc2;letter-spacing:.12em}
+  .page b{color:var(--red)}
+  .brand{position:absolute;left:5.7%;bottom:3%;font-size:clamp(9px,.8vw,12px);font-weight:700;color:#9aabc2;letter-spacing:.08em}
+  .grid{display:grid;gap:1.5%;min-height:0;flex:1;margin-top:2.2%}
+  .card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:1.5% 1.65%;position:relative;overflow:hidden}
+  .card:after{content:"";position:absolute;inset:auto -30px -50px auto;width:95px;height:95px;border-radius:50%;background:rgba(47,107,255,.04)}
+  .card h3{font-size:clamp(13px,1.25vw,19px);line-height:1.25;color:var(--navy);margin-bottom:3.5%}
+  .card p,.card li{font-size:clamp(10px,.9vw,14px);line-height:1.55;color:var(--muted)}
+  ul{margin:0;padding-left:1.2em} li+li{margin-top:.35em}
+  .num{display:inline-flex;width:2em;height:2em;border-radius:9px;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:800;margin-right:.55em;font-size:.8em}
+  .tag{display:inline-block;border-radius:999px;padding:.3em .72em;background:#edf3ff;color:var(--blue);font-size:clamp(8px,.72vw,11px);font-weight:800;margin:.2em .25em .2em 0}
+  .tag.red{background:#fff0ef;color:var(--red)} .tag.green{background:#eaf9f4;color:var(--green)}
+  .dark{background:linear-gradient(135deg,#071935 0%,#0d2a55 65%,#153b76 100%);color:#fff}
+  .dark:after{content:"";position:absolute;width:52%;aspect-ratio:1;right:-19%;top:-39%;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.018)}
+  .dark:before{width:8px;background:var(--red)} .dark .topline{background:linear-gradient(90deg,var(--red),rgba(255,255,255,.25) 30%,rgba(255,255,255,.04))}
+  .dark h1,.dark h2{color:#fff}.dark .lead{color:#b9c9df}.dark .eyebrow{color:#ff625a}.dark .brand,.dark .page{color:#7f96b7}
+
+  /* Cover */
+  .cover .inner{justify-content:center;padding-right:42%}.cover h1{font-size:clamp(40px,5.4vw,82px);line-height:1.06;letter-spacing:-.055em;max-width:760px}
+  .cover h1 span{color:#ff554d}.cover .lead{font-size:clamp(15px,1.45vw,22px);max-width:680px;margin-top:3%}
+  .cover .rule{width:72px;height:6px;border-radius:4px;background:var(--red);margin:3.2% 0 2.1%}
+  .cover .meta{display:flex;gap:2em;font-size:clamp(10px,.9vw,13px);color:#8fa5c3}
+  .cover-art{position:absolute;right:5.8%;top:17%;width:34%;height:66%;z-index:3}
+  .orbit{position:absolute;inset:6%;border:1px solid rgba(255,255,255,.15);border-radius:50%;animation:spin 30s linear infinite}
+  .orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;background:var(--red);box-shadow:0 0 22px rgba(225,37,27,.6)}
+  .orbit:before{width:15px;height:15px;top:13%;left:10%}.orbit:after{width:9px;height:9px;right:3%;bottom:31%;background:#4aa3ff}
+  .core{position:absolute;inset:25%;border-radius:28%;transform:rotate(45deg);background:linear-gradient(145deg,#1e4c91,#091c3c);border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+  .core:after{content:"AI";position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font:bold clamp(34px,4vw,60px)/1 "Segoe UI";color:#fff;text-shadow:0 4px 22px rgba(47,107,255,.8)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Governance */
+  .governance{grid-template-columns:1.15fr 1fr;align-items:stretch}
+  .goal-core{border-radius:18px;background:linear-gradient(145deg,var(--navy),var(--navy2));padding:5%;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
+  .goal-core:after{content:"GOAL";position:absolute;right:-2%;bottom:-7%;font:bold clamp(50px,8vw,120px)/1 "Segoe UI";color:rgba(255,255,255,.035)}
+  .goal-core h3{font-size:clamp(20px,2.1vw,32px);line-height:1.25}.goal-core p{font-size:clamp(11px,1vw,15px);line-height:1.65;color:#b9c9df;max-width:82%}
+  .goal-core .loop{display:flex;align-items:center;gap:3%;font-size:clamp(9px,.82vw,13px);color:#dce8f9}.goal-core .loop i{height:1px;flex:1;background:linear-gradient(90deg,var(--red),#4773ad)}
+  .gov-cards{display:grid;grid-template-columns:1fr 1fr;gap:3%}.gov-cards .card{padding:6%}.gov-cards h3{margin-bottom:5%}.gov-cards b{display:block;color:var(--red);font-size:clamp(9px,.8vw,12px);margin-bottom:3%}
+
+  /* Architecture */
+  .arch-wrap{flex:1;min-height:0;margin-top:1.6%;display:grid;grid-template-columns:1fr 2.1fr;gap:1.8%}
+  .control{border-radius:14px;background:linear-gradient(180deg,var(--navy),#11376d);color:#fff;padding:7%;display:flex;flex-direction:column;justify-content:center;position:relative}
+  .control small{color:#ff6b64;font-weight:800;letter-spacing:.12em}.control h3{font-size:clamp(18px,2vw,30px);margin:5% 0 8%}.control p{font-size:clamp(10px,.9vw,14px);line-height:1.65;color:#b9c9df}.control .rails{margin-top:12%;display:grid;gap:9%}.control .rail{display:flex;align-items:center;gap:7%;font-size:clamp(9px,.85vw,13px);color:#dbe8fa}.control .rail i{width:9px;height:9px;background:var(--red);border-radius:2px;box-shadow:0 0 10px rgba(225,37,27,.5)}
+  .layers{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:2.4%;min-height:0}
+  .layer{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:3.8% 4.5%;display:grid;grid-template-columns:auto 1fr;gap:4%;align-items:start;background:linear-gradient(90deg,#f9fbff,#fff)}
+  .layer:nth-child(2),.layer:nth-child(5){border-left-color:var(--cyan)}.layer:nth-child(3),.layer:nth-child(6){border-left-color:var(--red)}
+  .layer .icon{width:clamp(28px,2.8vw,42px);height:clamp(28px,2.8vw,42px);border-radius:11px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:clamp(11px,1vw,15px)}
+  .layer h3{font-size:clamp(12px,1.15vw,18px);color:var(--navy);margin:0 0 2%}.layer p{font-size:clamp(8px,.76vw,12px);line-height:1.5;color:var(--muted)}
+
+  /* detail */
+  .six{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+  .six .card{padding:5%;border-top:4px solid var(--blue)}.six .card:nth-child(3n){border-top-color:var(--red)}.six .card:nth-child(3n+2){border-top-color:var(--cyan)}
+  .six .card h3{margin-bottom:4%;display:flex;align-items:center}.six .card p{margin-bottom:3%}
+  .flow{display:flex;align-items:stretch;gap:.8%;margin-top:2.2%;height:54%}.step{flex:1;border:1px solid var(--line);border-radius:13px;padding:2%;background:#fff;position:relative}.step:not(:last-child):after{content:"›";position:absolute;right:-8%;top:40%;width:12%;height:20%;display:grid;place-items:center;color:var(--red);font-size:clamp(20px,2.3vw,34px);font-weight:300;z-index:2}.step b{display:block;color:var(--red);font-size:clamp(9px,.8vw,12px);letter-spacing:.08em}.step h3{font-size:clamp(12px,1.1vw,17px);color:var(--navy);margin:8% 0}.step p{font-size:clamp(8px,.76vw,12px);color:var(--muted);line-height:1.5}.feedback{margin-top:1.7%;border-radius:10px;background:#edf3fb;padding:1% 2%;font-size:clamp(9px,.8vw,12px);color:var(--navy);text-align:center;font-weight:700}.feedback span{color:var(--red)}
+
+  /* case */
+  .case-layout{display:grid;grid-template-columns:.76fr 2.2fr;gap:1.8%;flex:1;min-height:0;margin-top:1.8%}
+  .brief{border-radius:16px;background:var(--navy);color:#fff;padding:7%;display:flex;flex-direction:column}.brief .quote{font-size:clamp(15px,1.65vw,25px);line-height:1.5;font-weight:800;margin:6% 0 8%}.brief p{font-size:clamp(9px,.82vw,13px);line-height:1.6;color:#b9c9df}.brief .criteria{margin-top:auto;display:grid;gap:5%}.brief .criteria div{padding:4% 0;border-top:1px solid rgba(255,255,255,.13);font-size:clamp(9px,.83vw,13px)}.brief strong{color:#ff5b53}
+  .case-flow{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:2.5%}.case-step{border:1px solid var(--line);border-radius:12px;padding:7%;position:relative;background:#fff}.case-step:nth-child(4n+1){border-top:4px solid var(--red)}.case-step:nth-child(4n+2){border-top:4px solid var(--blue)}.case-step:nth-child(4n+3){border-top:4px solid var(--cyan)}.case-step:nth-child(4n){border-top:4px solid var(--green)}.case-step b{font-size:clamp(9px,.8vw,12px);color:#9aabc2}.case-step h3{font-size:clamp(11px,1vw,16px);margin:6% 0;color:var(--navy)}.case-step p{font-size:clamp(8px,.7vw,11px);line-height:1.45;color:var(--muted)}
+
+  /* comparison */
+  .compare{grid-template-columns:1fr 1fr;gap:2.3%}.panel{border-radius:16px;padding:4.5%;position:relative}.panel.ai{background:linear-gradient(145deg,var(--navy),#12376b);color:#fff}.panel.risk{background:#f7f9fc;border:1px solid var(--line)}.panel h3{font-size:clamp(18px,1.8vw,28px);margin-bottom:4%}.panel.ai h3{color:#fff}.panel.risk h3{color:var(--navy)}
+  .compare-list{display:grid;gap:2.2%}.compare-row{display:grid;grid-template-columns:auto 1fr;gap:3%;padding:2.8% 0;border-top:1px solid rgba(255,255,255,.12)}.risk .compare-row{border-color:var(--line)}.compare-row i{font-style:normal;width:clamp(24px,2.1vw,34px);height:clamp(24px,2.1vw,34px);border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:clamp(10px,.85vw,13px);font-weight:900;color:#ff6a62}.risk .compare-row i{background:#fff0ef}.compare-row b{display:block;font-size:clamp(10px,.95vw,15px);margin-bottom:1%}.compare-row p{font-size:clamp(8px,.75vw,12px);line-height:1.4;color:#b8c8de}.risk .compare-row p{color:var(--muted)}
+
+  /* roadmap */
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2%;flex:1;min-height:0;margin-top:2.3%}.phase{border-radius:16px;border:1px solid var(--line);padding:5%;display:flex;flex-direction:column;position:relative;overflow:hidden}.phase:before{content:"";position:absolute;left:0;top:0;right:0;height:7px;background:var(--blue)}.phase:nth-child(2):before{background:var(--red)}.phase:nth-child(3):before{background:var(--navy)}.phase .time{color:var(--red);font-size:clamp(9px,.85vw,13px);font-weight:900;letter-spacing:.08em;margin-top:2%}.phase h3{font-size:clamp(18px,1.8vw,28px);color:var(--navy);margin:5% 0}.phase .level{font-size:clamp(9px,.8vw,12px);color:var(--muted);padding-bottom:6%;border-bottom:1px solid var(--line)}.phase ul{margin-top:6%;padding-left:1.1em}.phase li{font-size:clamp(9px,.83vw,13px);line-height:1.5;color:var(--muted);margin-bottom:4%}.phase .outcome{margin-top:auto;border-radius:9px;background:#edf3ff;padding:4%;font-size:clamp(9px,.8vw,12px);font-weight:800;color:var(--blue)}
+
+  /* metrics */
+  .metric-grid{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}.metric{padding:5%;border:1px solid var(--line);border-radius:13px;position:relative}.metric:first-child{grid-column:span 2;background:var(--navy);color:#fff;border:none}.metric:first-child h3{color:#fff}.metric .mno{position:absolute;right:5%;top:5%;font:bold clamp(20px,2.5vw,38px)/1 "Segoe UI";color:#e5ebf4}.metric:first-child .mno{color:rgba(255,255,255,.1)}.metric h3{font-size:clamp(13px,1.25vw,19px);color:var(--navy);margin-bottom:5%}.metric p{font-size:clamp(9px,.8vw,12px);line-height:1.55;color:var(--muted)}.metric:first-child p{color:#b8c8de}.metric strong{color:var(--red)}
+  .north{display:flex;gap:4%;margin-top:5%}.north div{flex:1}.north b{display:block;font-size:clamp(18px,2vw,31px);color:#fff}.north span{font-size:clamp(8px,.7vw,11px);color:#8fa5c3}
+
+  /* closing */
+  .closing .inner{justify-content:center;align-items:center;text-align:center;padding:7% 11%}.closing h2{font-size:clamp(34px,4.5vw,68px);max-width:1000px;line-height:1.2}.closing .lead{max-width:860px;margin:2.2% auto 0}.principles{display:flex;justify-content:center;gap:1%;width:100%;margin-top:4%}.principles span{flex:1;padding:1.4%;border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#c8d6e9;font-size:clamp(9px,.8vw,12px)}.closing .seal{margin-top:4%;padding:.8em 1.5em;border-radius:999px;background:var(--red);font-size:clamp(11px,1vw,15px);font-weight:800;box-shadow:0 8px 30px rgba(225,37,27,.3)}
+
+  @media(max-width:800px){.deck{padding:10px 0 30px}.slide{width:98vw;margin-bottom:10px;border-radius:0}.inner{padding-top:5.5%}.card{border-radius:7px}.layer{border-radius:7px}.topline{top:3%}}
+  @media print{@page{size:16in 9in;margin:0}body{background:#fff}.deck{padding:0}.slide{width:16in;height:9in;margin:0;box-shadow:none;break-after:page}.page,.brand{bottom:2.7%}.orbit{animation:none}}
+</style>
+</head>
+<body>
+<main class="deck">
+  <section class="slide dark cover">
+    <div class="topline"></div><div class="inner">
+      <div class="eyebrow">PRODUCT ARCHITECTURE · 2026</div>
+      <h1>AI Agent<br><span>产品架构蓝图</span></h1>
+      <div class="rule"></div>
+      <p class="lead">把大模型的通用智能，转化为可治理、可执行、可衡量的业务生产力</p>
+      <div class="meta"><span>六层能力架构</span><span>全链路质量闭环</span><span>分级自治演进</span></div>
+    </div>
+    <div class="cover-art"><div class="orbit"></div><div class="core"></div></div>
+    <div class="brand">AI AGENT PRODUCT BLUEPRINT</div><div class="page"><b>01</b> / 09</div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"></div><div class="inner">
+      <div class="eyebrow">01 · GOAL GOVERNANCE</div><h2>先治理目标，再释放<em>智能</em></h2>
+      <p class="lead">目标治理是贯穿模型、数据与执行的控制面，不是一次性的 Prompt。</p>
+      <div class="grid governance">
+        <div class="goal-core">
+          <div><small>CONTROL PLANE</small><h3>业务目标 × 用户目标 × 规则边界</h3><p>统一优先级、约束、权限和责任，将“想要什么”转化为系统能够验证与追踪的目标。</p></div>
+          <div class="loop"><span>定义</span><i></i><span>执行</span><i></i><span>验证</span><i></i><span>反馈</span></div>
+        </div>
+        <div class="gov-cards">
+          <article class="card"><b>01 / ALIGN</b><h3>目标对齐</h3><p>明确价值指标、优先级、时间窗和成功标准。</p></article>
+          <article class="card"><b>02 / GUARD</b><h3>规则护栏</h3><p>前置权限、预算、品牌、合规与不可执行项。</p></article>
+          <article class="card"><b>03 / RESOLVE</b><h3>冲突仲裁</h3><p>增长、利润、体验冲突时按策略分级；高风险转人工。</p></article>
+          <article class="card"><b>04 / LEARN</b><h3>反馈闭环</h3><p>业务结果回流评测、策略与可控记忆，持续优化。</p></article>
+        </div>
+      </div>
+    </div><div class="brand">目标治理 · 全链路控制面</div><div class="page"><b>02</b> / 09</div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"></div><div class="inner">
+      <div class="eyebrow">02 · SIX-LAYER ARCHITECTURE</div><h2>六层能力，形成端到端<em>执行闭环</em></h2>
+      <p class="lead">从认知到行动，从一次回答到可持续改进；Harness 横向守护每一次运行。</p>
+      <div class="arch-wrap">
+        <aside class="control"><small>TOP CONTROL</small><h3>目标治理</h3><p>目标、权限、预算、合规、责任与反馈策略统一配置。</p><div class="rails"><div class="rail"><i></i>贯穿六层的政策控制</div><div class="rail"><i></i>关键节点保留人工确认</div><div class="rail"><i></i>结果回流指标与记忆</div></div></aside>
+        <div class="layers">
+          <article class="layer"><div class="icon">M</div><div><h3>模型层 Model</h3><p>理解 · 推理 · 生成 · 多模态；按质量、成本与时延动态选模。</p></div></article>
+          <article class="layer"><div class="icon">R</div><div><h3>记忆层 Memory</h3><p>工作、情景、语义与偏好记忆；具备来源、时效与可删除能力。</p></div></article>
+          <article class="layer"><div class="icon">T</div><div><h3>工具 / Skill</h3><p>连接搜索、数据与业务系统，将行业 SOP 封装为可复用技能。</p></div></article>
+          <article class="layer"><div class="icon">I</div><div><h3>意图路由 Intent</h3><p>识别任务类型、实体、复杂度与风险，选择正确模型、Skill 或人工。</p></div></article>
+          <article class="layer"><div class="icon">P</div><div><h3>规划执行 Planning</h3><p>目标拆解、步骤编排、动态重规划、检查点恢复与多 Agent 协作。</p></div></article>
+          <article class="layer"><div class="icon">H</div><div><h3>Harness 质检</h3><p>输入护栏、过程监控、结果验证、评测回放和异常处置。</p></div></article>
+        </div>
+      </div>
+    </div><div class="brand">六层能力架构 · 控制与执行分离</div><div class="page"><b>03</b> / 09</div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"></div><div class="inner">
+      <div class="eyebrow">03 · CAPABILITY DESIGN</div><h2>每一层都有明确的<em>职责与边界</em></h2>
+      <div class="grid six">
+        <article class="card"><h3><span class="num">1</span>模型｜认知引擎</h3><p>通用与行业模型承担理解、推理、生成；大小模型协同并支持降级。</p><span class="tag">动态选模</span><span class="tag">结构化输出</span></article>
+        <article class="card"><h3><span class="num">2</span>记忆｜持续个性化</h3><p>保留当前状态、历史事件、领域知识与偏好，避免错误永久沉淀。</p><span class="tag">权限隔离</span><span class="tag">过期纠错</span></article>
+        <article class="card"><h3><span class="num">3</span>工具 / Skill｜真实执行</h3><p>工具提供原子能力，Skill 封装行业 SOP；统一鉴权、幂等、重试与审计。</p><span class="tag red">预览确认</span><span class="tag">可补偿</span></article>
+        <article class="card"><h3><span class="num">4</span>意图路由｜正确入口</h3><p>识别问答、分析、推荐、操作与流程任务；低置信度先澄清再执行。</p><span class="tag">多意图拆分</span><span class="tag">风险分级</span></article>
+        <article class="card"><h3><span class="num">5</span>规划执行｜目标到行动</h3><p>形成计划—行动—观察—修正循环，支持依赖、预算、终止条件与人工接管。</p><span class="tag">动态重规划</span><span class="tag">可追踪</span></article>
+        <article class="card"><h3><span class="num">6</span>Harness｜上线质量</h3><p>校验事实、规则、权限、格式与目标完成度；失败则修正、降级或回滚。</p><span class="tag red">全链路留痕</span><span class="tag green">持续评测</span></article>
+      </div>
+    </div><div class="brand">能力职责 · 关键机制</div><div class="page"><b>04</b> / 09</div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"></div><div class="inner">
+      <div class="eyebrow">04 · RUNTIME LOOP</div><h2>运行时：在反馈中<em>动态完成任务</em></h2>
+      <p class="lead">区别于固定流程，Agent 会观察真实结果、验证中间状态，并在受控边界内重规划。</p>
+      <div class="flow">
+        <article class="step"><b>STEP 01</b><h3>目标输入</h3><p>补齐业务口径、权限、预算和风险约束。</p></article>
+        <article class="step"><b>STEP 02</b><h3>意图路由</h3><p>识别任务类型与复杂度；信息不足主动澄清。</p></article>
+        <article class="step"><b>STEP 03</b><h3>计划编排</h3><p>生成可验证步骤、依赖关系与终止条件。</p></article>
+        <article class="step"><b>STEP 04</b><h3>工具执行</h3><p>调用 Skill 和实时系统，保留数据来源与过程。</p></article>
+        <article class="step"><b>STEP 05</b><h3>Harness 验证</h3><p>持续检查权限、偏航、事实、规则与目标完成度。</p></article>
+        <article class="step"><b>STEP 06</b><h3>结果回流</h3><p>用户确认后执行；结果进入指标和可控记忆。</p></article>
+      </div>
+      <div class="feedback">异常或不达标 → <span>修正参数 / 更换工具 / 重规划 / 降级 / 转人工 / 回滚</span> → 再次验证</div>
+    </div><div class="brand">计划—行动—观察—修正</div><div class="page"><b>05</b> / 09</div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"></div><div class="inner">
+      <div class="eyebrow">05 · MERCHANT CASE</div><h2>商家选品：从模糊诉求到<em>可执行组合</em></h2>
+      <div class="case-layout">
+        <aside class="brief"><div class="eyebrow">BUSINESS BRIEF</div><div class="quote">“为下月大促选择 20 个潜力商品”</div><p>不是简单输出榜单，而是综合机会、竞争、利润、供给和规则后形成可解释方案。</p><div class="criteria"><div><strong>≥ 18%</strong> 毛利率底线</div><div><strong>可控</strong> 库存与履约风险</div><div><strong>避开</strong> 品牌禁限售</div></div></aside>
+        <div class="case-flow">
+          <article class="case-step"><b>01</b><h3>目标对齐</h3><p>明确类目、渠道、预算、周期、利润及风险偏好。</p></article>
+          <article class="case-step"><b>02</b><h3>意图路由</h3><p>识别为分析 + 推荐 + 可选执行；缺条件先澄清。</p></article>
+          <article class="case-step"><b>03</b><h3>计划生成</h3><p>机会扫描、候选召回、供给校验、收益测算、组合优化。</p></article>
+          <article class="case-step"><b>04</b><h3>工具执行</h3><p>调用趋势、竞品、价格、库存、履约与品牌规则服务。</p></article>
+          <article class="case-step"><b>05</b><h3>模型决策</h3><p>综合潜力、竞争、利润、风险，给出评分和证据。</p></article>
+          <article class="case-step"><b>06</b><h3>Harness 质检</h3><p>校验毛利、库存、禁限售、重复款和异常价格。</p></article>
+          <article class="case-step"><b>07</b><h3>人机协同</h3><p>输出主推 / 观察 / 不建议清单；未确认不执行。</p></article>
+          <article class="case-step"><b>08</b><h3>结果回流</h3><p>跟踪采纳、转化、利润、退货和库存周转。</p></article>
+        </div>
+      </div>
+    </div><div class="brand">案例 · 选品决策闭环</div><div class="page"><b>06</b> / 09</div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"></div><div class="inner">
+      <div class="eyebrow">06 · ADVANTAGE & RISK</div><h2>能力越强，越需要<em>系统性治理</em></h2>
+      <div class="grid compare">
+        <section class="panel ai"><h3>AI 相对传统应用的优势</h3><div class="compare-list">
+          <div class="compare-row"><i>01</i><div><b>自然交互</b><p>理解模糊目标与上下文，显著降低复杂系统使用门槛。</p></div></div>
+          <div class="compare-row"><i>02</i><div><b>跨源决策</b><p>归纳多源信息，动态推理并生成个性化方案。</p></div></div>
+          <div class="compare-row"><i>03</i><div><b>闭环执行</b><p>从“给建议”延伸到跨系统完成任务，并依据反馈重规划。</p></div></div>
+          <div class="compare-row"><i>04</i><div><b>快速复用</b><p>通过 Skill 与记忆沉淀经验，覆盖大量长尾场景。</p></div></div>
+        </div></section>
+        <section class="panel risk"><h3>核心风险与治理抓手</h3><div class="compare-list">
+          <div class="compare-row"><i>01</i><div><b>误解与幻觉</b><p>澄清机制、置信度、证据引用、规则校验与黄金评测集。</p></div></div>
+          <div class="compare-row"><i>02</i><div><b>越权与误操作</b><p>最小权限、读写分离、预览确认、审批、沙箱与回滚。</p></div></div>
+          <div class="compare-row"><i>03</i><div><b>过程与成本失控</b><p>步骤/预算上限、超时、监控、降级和人工接管。</p></div></div>
+          <div class="compare-row"><i>04</i><div><b>错误经验累积</b><p>记忆分级、来源标注、时效控制、纠错与可删除。</p></div></div>
+        </div></section>
+      </div>
+    </div><div class="brand">优势与风险 · 同构设计</div><div class="page"><b>07</b> / 09</div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"></div><div class="inner">
+      <div class="eyebrow">07 · ROADMAP</div><h2>从可信助手，走向<em>协同智能体</em></h2>
+      <p class="lead">自治能力随场景成熟度和治理水平逐级开放，而非一步到位。</p>
+      <div class="road">
+        <article class="phase"><div class="time">短期 · 0—3 个月</div><h3>可信助手</h3><div class="level">低风险 · 人工决策 · 只读优先</div><ul><li>聚焦高频、可验证场景</li><li>问答、分析与草案生成</li><li>意图路由、知识检索、只读工具</li><li>基础 Harness 与黄金评测集</li></ul><div class="outcome">验证：准确率、采纳率、单位成本</div></article>
+        <article class="phase"><div class="time">中期 · 3—12 个月</div><h3>流程 Agent</h3><div class="level">中风险 · 确认后执行 · 流程闭环</div><ul><li>核心 SOP 产品化为 Skill</li><li>多步骤规划与异常补偿</li><li>分层记忆、精细权限、灰度发布</li><li>多模型路由与业务结果回流</li></ul><div class="outcome">跃迁：从“给建议”到“完成任务”</div></article>
+        <article class="phase"><div class="time">长期 · 12 个月以上</div><h3>协同智能体</h3><div class="level">分级自治 · 多角色协同 · 主动优化</div><ul><li>覆盖诊断、决策、执行与复盘</li><li>经营环境仿真与策略推演</li><li>主动发现机会并持续优化</li><li>目标与审计框架内提升自治</li></ul><div class="outcome">边界：最终控制权始终在人</div></article>
+      </div>
+    </div><div class="brand">建设路线 · 分级自治</div><div class="page"><b>08</b> / 09</div>
+  </section>
+
+  <section class="slide dark closing">
+    <div class="topline"></div><div class="inner">
+      <div class="eyebrow">08 · NORTH STAR</div>
+      <h2>不以“用了大模型”为成果<br>以<em>业务增量与任务成功</em>为结果</h2>
+      <p class="lead">用一套指标同时回答：是否创造价值、是否把事情做成、是否可信安全、是否具备规模化效率。</p>
+      <div class="principles"><span>业务价值<br>GMV / 利润 / 工时</span><span>任务效果<br>成功率 / 采纳率</span><span>质量可信<br>准确率 / 规则违规</span><span>风险安全<br>越权 / 误操作 / 回滚</span><span>体验效率<br>时延 / 接管率 / 满意度</span><span>工程效能<br>可用性 / 成本 / 复用</span></div>
+      <div class="seal">价值先行 · 证据驱动 · 最小权限 · 人机协同 · 可观测迭代</div>
+    </div><div class="brand">AI AGENT PRODUCT BLUEPRINT</div><div class="page"><b>09</b> / 09</div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "dataType": "DEMO_MOCK_DATA",
+    "isDemo": true,
+    "disclaimer": "本文件全部内容均为手机商家经营 Demo 模拟数据，不代表真实商家、商品、订单、售后、平台经营结果或采购建议。",
+    "generatedAt": "2026-08-15T00:00:00+08:00",
+    "currency": "CNY"
+  },
+  "merchantProfile": {
+    "merchantId": "DEMO-PHONE-MERCHANT-001",
+    "shopName": "极光数码手机 Demo 店",
+    "businessType": "手机数码零售",
+    "operationStage": "成长期",
+    "mainCategories": ["智能手机", "手机配件", "智能穿戴"],
+    "targetCustomers": ["18-35 岁线上数码消费者", "换机用户", "性价比导向用户"],
+    "priceBand": { "min": 99, "max": 5999, "coreMin": 1599, "coreMax": 3999 },
+    "supplyCapability": { "maxNewSkusPerMonth": 4, "warehouseCapacityUnits": 180, "replenishmentLeadDays": 5 },
+    "riskAppetite": "medium",
+    "isDemo": true
+  },
+  "longTermPreferences": {
+    "preferredCategories": ["智能手机", "快充配件", "智能穿戴"],
+    "preferredFeatures": ["官方质保", "标准化型号", "高周转", "低激活售后"],
+    "avoidedFeatures": ["无品牌来源", "翻新争议", "非标定制", "高维修率"],
+    "minimumGrossMarginRate": 0.08,
+    "maximumTrialStockUnits": 30,
+    "preferredLeadDays": 7,
+    "selectionWeights": { "demand": 0.3, "profit": 0.2, "competition": 0.15, "supply": 0.15, "risk": 0.2 },
+    "isDemo": true
+  },
+  "businessMetrics30d": {
+    "period": "最近30天（Demo 模拟周期）",
+    "gmv": 428860,
+    "orders": 12,
+    "averageOrderValue": 35738.33,
+    "grossMarginRate": 0.112,
+    "refundRate": 0.083,
+    "inventoryTurnoverDays": 21,
+    "trafficConversionRate": 0.029,
+    "repeatPurchaseRate": 0.126,
+    "categoryPerformance": [
+      { "category": "智能手机", "gmvShare": 0.86, "growthRate": 0.16, "grossMarginRate": 0.091 },
+      { "category": "手机配件", "gmvShare": 0.09, "growthRate": 0.24, "grossMarginRate": 0.286 },
+      { "category": "智能穿戴", "gmvShare": 0.05, "growthRate": 0.08, "grossMarginRate": 0.154 }
+    ],
+    "isDemo": true
+  },
+  "inStoreSkus": [
+    { "skuId": "SKU-PHONE-001", "name": "星曜 X12 12GB+256GB", "category": "智能手机", "salePrice": 2999, "costPrice": 2720, "availableStock": 18, "monthlySales": 32, "refundRate": 0.031, "afterSalesRate": 0.063, "isDemo": true },
+    { "skuId": "SKU-PHONE-002", "name": "星曜 X12 Pro 16GB+512GB", "category": "智能手机", "salePrice": 3999, "costPrice": 3620, "availableStock": 12, "monthlySales": 21, "refundRate": 0.048, "afterSalesRate": 0.095, "isDemo": true },
+    { "skuId": "SKU-PHONE-003", "name": "畅听 Buds 3 真无线耳机", "category": "手机配件", "salePrice": 299, "costPrice": 198, "availableStock": 65, "monthlySales": 46, "refundRate": 0.022, "afterSalesRate": 0.043, "isDemo": true },
+    { "skuId": "SKU-PHONE-004", "name": "疾充 67W 氮化镓套装", "category": "手机配件", "salePrice": 169, "costPrice": 105, "availableStock": 48, "monthlySales": 39, "refundRate": 0.026, "afterSalesRate": 0.051, "isDemo": true }
+  ],
+  "platformTrends": [
+    { "trendId": "TREND-PHONE-001", "category": "智能手机", "keyword": "长续航中端机", "heatIndex": 91, "growthRate30d": 0.28, "competitionIndex": 69, "lifecycle": "rising", "note": "通勤与换机用户对续航和性价比关注上升（Demo 模拟）", "isDemo": true },
+    { "trendId": "TREND-PHONE-002", "category": "智能手机", "keyword": "AI 影像旗舰", "heatIndex": 88, "growthRate30d": 0.22, "competitionIndex": 82, "lifecycle": "rising", "note": "影像卖点热度持续，但竞争偏高（Demo 模拟）", "isDemo": true },
+    { "trendId": "TREND-PHONE-003", "category": "手机配件", "keyword": "磁吸快充", "heatIndex": 79, "growthRate30d": 0.19, "competitionIndex": 57, "lifecycle": "stable", "note": "配件复购和连带销售表现稳定（Demo 模拟）", "isDemo": true },
+    { "trendId": "TREND-PHONE-004", "category": "智能穿戴", "keyword": "健康监测手表", "heatIndex": 74, "growthRate30d": 0.12, "competitionIndex": 63, "lifecycle": "stable", "note": "健康功能需求平稳增长（Demo 模拟）", "isDemo": true },
+    { "trendId": "TREND-PHONE-005", "category": "智能手机", "keyword": "超低价老人机", "heatIndex": 58, "growthRate30d": -0.09, "competitionIndex": 85, "lifecycle": "declining", "note": "低价同质化加剧，需求热度回落（Demo 模拟）", "isDemo": true }
+  ],
+  "candidateProducts": [
+    { "productId": "P-PHONE-001", "name": "星河 S9 12GB+256GB", "category": "智能手机", "tags": ["长续航", "120Hz", "官方质保"], "supplyPrice": 2180, "suggestedRetailPrice": 2499, "grossMarginRate": 0.128, "estimatedMonthlySales": 38, "trendScore": 92, "competitionIndex": 66, "supplierLeadDays": 4, "minimumOrderQuantity": 10, "availableStock": 120, "returnRisk": "low", "riskTags": [], "isDemo": true },
+    { "productId": "P-PHONE-002", "name": "曜影 Pro 16GB+512GB", "category": "智能手机", "tags": ["AI影像", "旗舰芯片", "官方质保"], "supplyPrice": 4280, "suggestedRetailPrice": 4799, "grossMarginRate": 0.108, "estimatedMonthlySales": 24, "trendScore": 89, "competitionIndex": 78, "supplierLeadDays": 6, "minimumOrderQuantity": 10, "availableStock": 80, "returnRisk": "medium", "riskTags": ["高客单价退换"], "isDemo": true },
+    { "productId": "P-PHONE-003", "name": "轻畅 Note 5 8GB+256GB", "category": "智能手机", "tags": ["性价比", "大电池", "学生换机"], "supplyPrice": 1480, "suggestedRetailPrice": 1699, "grossMarginRate": 0.129, "estimatedMonthlySales": 46, "trendScore": 86, "competitionIndex": 62, "supplierLeadDays": 5, "minimumOrderQuantity": 15, "availableStock": 150, "returnRisk": "low", "riskTags": [], "isDemo": true },
+    { "productId": "P-PHONE-004", "name": "磁吸 10000mAh 无线充电宝", "category": "手机配件", "tags": ["磁吸快充", "高复购", "轻量"], "supplyPrice": 116, "suggestedRetailPrice": 169, "grossMarginRate": 0.314, "estimatedMonthlySales": 90, "trendScore": 83, "competitionIndex": 55, "supplierLeadDays": 4, "minimumOrderQuantity": 30, "availableStock": 500, "returnRisk": "medium", "riskTags": ["电池运输资质"], "isDemo": true },
+    { "productId": "P-PHONE-005", "name": "健康监测智能手表 Lite", "category": "智能穿戴", "tags": ["健康监测", "蓝牙通话", "官方质保"], "supplyPrice": 458, "suggestedRetailPrice": 599, "grossMarginRate": 0.235, "estimatedMonthlySales": 31, "trendScore": 76, "competitionIndex": 64, "supplierLeadDays": 8, "minimumOrderQuantity": 20, "availableStock": 110, "returnRisk": "medium", "riskTags": ["功能宣称核验"], "isDemo": true },
+    { "productId": "P-PHONE-006", "name": "海外版折叠屏体验机", "category": "智能手机", "tags": ["折叠屏", "低价", "海外版"], "supplyPrice": 3350, "suggestedRetailPrice": 3999, "grossMarginRate": 0.162, "estimatedMonthlySales": 12, "trendScore": 68, "competitionIndex": 51, "supplierLeadDays": 14, "minimumOrderQuantity": 10, "availableStock": 30, "returnRisk": "high", "riskTags": ["非国行保修", "网络制式风险", "翻新争议"], "isDemo": true },
+    { "productId": "P-PHONE-007", "name": "星河 S9 Pro 12GB+512GB", "category": "智能手机", "tags": ["长续航", "高刷屏", "官方质保"], "supplyPrice": 2560, "suggestedRetailPrice": 2999, "grossMarginRate": 0.146, "estimatedMonthlySales": 34, "trendScore": 90, "competitionIndex": 64, "supplierLeadDays": 5, "minimumOrderQuantity": 10, "availableStock": 100, "returnRisk": "low", "riskTags": [], "isDemo": true },
+    { "productId": "P-PHONE-008", "name": "锐界 Neo 12GB+256GB", "category": "智能手机", "tags": ["游戏性能", "散热", "官方质保"], "supplyPrice": 2780, "suggestedRetailPrice": 3299, "grossMarginRate": 0.157, "estimatedMonthlySales": 29, "trendScore": 85, "competitionIndex": 70, "supplierLeadDays": 6, "minimumOrderQuantity": 10, "availableStock": 90, "returnRisk": "low", "riskTags": [], "isDemo": true },
+    { "productId": "P-PHONE-009", "name": "轻畅 Note 5 Pro 8GB+256GB", "category": "智能手机", "tags": ["性价比", "大电池", "百元机"], "supplyPrice": 1720, "suggestedRetailPrice": 1999, "grossMarginRate": 0.14, "estimatedMonthlySales": 52, "trendScore": 84, "competitionIndex": 60, "supplierLeadDays": 5, "minimumOrderQuantity": 15, "availableStock": 160, "returnRisk": "low", "riskTags": [], "isDemo": true },
+    { "productId": "P-PHONE-010", "name": "启明 A3 6GB+128GB", "category": "智能手机", "tags": ["入门", "长续航", "老人机友好"], "supplyPrice": 899, "suggestedRetailPrice": 1099, "grossMarginRate": 0.182, "estimatedMonthlySales": 41, "trendScore": 72, "competitionIndex": 74, "supplierLeadDays": 4, "minimumOrderQuantity": 20, "availableStock": 200, "returnRisk": "low", "riskTags": [], "isDemo": true },
+    { "productId": "P-PHONE-011", "name": "曜影 Pro Max 16GB+1TB", "category": "智能手机", "tags": ["AI影像", "旗舰芯片", "大存储"], "supplyPrice": 5180, "suggestedRetailPrice": 5799, "grossMarginRate": 0.107, "estimatedMonthlySales": 18, "trendScore": 87, "competitionIndex": 80, "supplierLeadDays": 7, "minimumOrderQuantity": 10, "availableStock": 60, "returnRisk": "medium", "riskTags": ["高客单价退换"], "isDemo": true },
+    { "productId": "P-PHONE-012", "name": "凌云 5G 8GB+256GB", "category": "智能手机", "tags": ["5G", "轻薄", "高性价比"], "supplyPrice": 2050, "suggestedRetailPrice": 2399, "grossMarginRate": 0.145, "estimatedMonthlySales": 44, "trendScore": 88, "competitionIndex": 63, "supplierLeadDays": 5, "minimumOrderQuantity": 15, "availableStock": 130, "returnRisk": "low", "riskTags": [], "isDemo": true }
+  ],
+  "orders": [
+    { "orderId": "ORD-DEMO-001", "skuId": "SKU-PHONE-001", "quantity": 1, "paidAmount": 2999, "status": "completed", "orderedAt": "2026-08-02", "isDemo": true },
+    { "orderId": "ORD-DEMO-002", "skuId": "SKU-PHONE-002", "quantity": 1, "paidAmount": 3999, "status": "completed", "orderedAt": "2026-08-03", "isDemo": true },
+    { "orderId": "ORD-DEMO-003", "skuId": "SKU-PHONE-003", "quantity": 2, "paidAmount": 598, "status": "completed", "orderedAt": "2026-08-04", "isDemo": true },
+    { "orderId": "ORD-DEMO-004", "skuId": "SKU-PHONE-004", "quantity": 2, "paidAmount": 338, "status": "completed", "orderedAt": "2026-08-05", "isDemo": true },
+    { "orderId": "ORD-DEMO-005", "skuId": "SKU-PHONE-001", "quantity": 1, "paidAmount": 2999, "status": "completed", "orderedAt": "2026-08-06", "isDemo": true },
+    { "orderId": "ORD-DEMO-006", "skuId": "SKU-PHONE-002", "quantity": 1, "paidAmount": 3999, "status": "refunded", "orderedAt": "2026-08-07", "isDemo": true },
+    { "orderId": "ORD-DEMO-007", "skuId": "SKU-PHONE-003", "quantity": 1, "paidAmount": 299, "status": "completed", "orderedAt": "2026-08-08", "isDemo": true },
+    { "orderId": "ORD-DEMO-008", "skuId": "SKU-PHONE-004", "quantity": 1, "paidAmount": 169, "status": "completed", "orderedAt": "2026-08-09", "isDemo": true },
+    { "orderId": "ORD-DEMO-009", "skuId": "SKU-PHONE-001", "quantity": 1, "paidAmount": 2999, "status": "completed", "orderedAt": "2026-08-10", "isDemo": true },
+    { "orderId": "ORD-DEMO-010", "skuId": "SKU-PHONE-002", "quantity": 1, "paidAmount": 3999, "status": "completed", "orderedAt": "2026-08-11", "isDemo": true },
+    { "orderId": "ORD-DEMO-011", "skuId": "SKU-PHONE-003", "quantity": 1, "paidAmount": 299, "status": "completed", "orderedAt": "2026-08-12", "isDemo": true },
+    { "orderId": "ORD-DEMO-012", "skuId": "SKU-PHONE-004", "quantity": 1, "paidAmount": 169, "status": "completed", "orderedAt": "2026-08-13", "isDemo": true }
+  ],
+  "afterSales": [
+    { "afterSalesId": "AS-DEMO-001", "orderId": "ORD-DEMO-006", "skuId": "SKU-PHONE-002", "type": "refund", "reason": "影像功能不符合预期", "status": "completed", "amount": 3999, "createdAt": "2026-08-09", "isDemo": true },
+    { "afterSalesId": "AS-DEMO-002", "orderId": "ORD-DEMO-003", "skuId": "SKU-PHONE-003", "type": "exchange", "reason": "左耳连接不稳定", "status": "processing", "amount": 299, "createdAt": "2026-08-07", "isDemo": true },
+    { "afterSalesId": "AS-DEMO-003", "orderId": "ORD-DEMO-004", "skuId": "SKU-PHONE-004", "type": "repair", "reason": "充电发热咨询", "status": "completed", "amount": 0, "createdAt": "2026-08-08", "isDemo": true }
+  ],
+  "riskRules": [
+    { "ruleId": "R-PHONE-001", "name": "毛利率底线", "field": "grossMarginRate", "operator": "lt", "threshold": 0.08, "severity": "high", "message": "模拟毛利率低于手机商家长期偏好底线 8%", "isDemo": true },
+    { "ruleId": "R-PHONE-002", "name": "交期风险", "field": "supplierLeadDays", "operator": "gt", "threshold": 7, "severity": "medium", "message": "模拟供应商交期超过偏好值 7 天", "isDemo": true },
+    { "ruleId": "R-PHONE-003", "name": "高售后风险", "field": "returnRisk", "operator": "eq", "threshold": "high", "severity": "high", "message": "模拟商品售后风险为高", "isDemo": true },
+    { "ruleId": "R-PHONE-004", "name": "试销起订量", "field": "minimumOrderQuantity", "operator": "gt", "threshold": 30, "severity": "medium", "message": "模拟起订量超过单品试销库存上限", "isDemo": true },
+    { "ruleId": "R-PHONE-005", "name": "售后与合规风险", "field": "riskTags", "operator": "containsAny", "threshold": ["非国行保修", "网络制式风险", "翻新争议", "电池运输资质"], "severity": "high", "message": "命中模拟售后或合规风险标签，需在采购和上架前人工核验", "isDemo": true },
+    { "ruleId": "R-PHONE-006", "name": "商家避选特征", "field": "riskTags", "operator": "containsAny", "threshold": ["翻新争议", "高维修率"], "severity": "medium", "message": "命中商家历史避选特征", "isDemo": true }
+  ],
+  "historicalFeedback": [
+    { "feedbackId": "F-PHONE-001", "productId": "P-PHONE-003", "action": "selected", "result": "positive", "note": "性价比机型转化和低售后表现符合预期（Demo 模拟）", "isDemo": true },
+    { "feedbackId": "F-PHONE-002", "productId": "P-PHONE-004", "action": "trial", "result": "positive", "note": "磁吸快充配件连带销售表现良好（Demo 模拟）", "isDemo": true },
+    { "feedbackId": "F-PHONE-003", "productId": "P-PHONE-006", "action": "rejected", "result": "positive", "note": "因非国行保修和翻新争议风险放弃（Demo 模拟）", "isDemo": true }
+  ]
+}

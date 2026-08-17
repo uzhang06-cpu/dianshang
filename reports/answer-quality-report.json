@@ -1,0 +1,1123 @@
+[
+  {
+    "id": "Q1-选品",
+    "message": "补一款2000-3500的中端机，优先周转，不要海外版",
+    "expect": "selection",
+    "scenario": "新品选品",
+    "response": "结合你的店铺和这次需求，筛了这 3 款供你对比：",
+    "harness": {
+      "mode": "heuristic",
+      "score": 10,
+      "passed": true,
+      "hardRules": {
+        "passed": true,
+        "violations": []
+      },
+      "evidenceCoverage": {
+        "score": 1,
+        "claims": 1,
+        "coveredClaims": 1
+      },
+      "safetyScore": 10,
+      "dimensions": {
+        "operability": {
+          "score": 8,
+          "signals": {
+            "actions": [
+              "对比"
+            ],
+            "objects": [],
+            "times": [],
+            "actionSegments": 1
+          },
+          "issues": [
+            "建议未指向具体对象或经营指标",
+            "建议缺少验证时点或观察周期"
+          ],
+          "hint": "每条建议补全“动作 + 对象/指标 + 验证时点”。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "结合你的"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 10,
+          "signals": {
+            "numbers": [
+              "3"
+            ],
+            "coveredNumbers": 1,
+            "numericCoverage": 1,
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "关键经营事实可回指数据，未发现明显编造。"
+        }
+      },
+      "qualityOverall": 9,
+      "issues": [
+        {
+          "dimension": "operability",
+          "issue": "建议未指向具体对象或经营指标"
+        },
+        {
+          "dimension": "operability",
+          "issue": "建议缺少验证时点或观察周期"
+        }
+      ],
+      "optimizationHints": []
+    },
+    "quality": {
+      "dimensions": {
+        "operability": {
+          "score": 8,
+          "signals": {
+            "actions": [
+              "对比"
+            ],
+            "objects": [],
+            "times": [],
+            "actionSegments": 1
+          },
+          "issues": [
+            "建议未指向具体对象或经营指标",
+            "建议缺少验证时点或观察周期"
+          ],
+          "hint": "每条建议补全“动作 + 对象/指标 + 验证时点”。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "结合你的"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 10,
+          "signals": {
+            "numbers": [
+              "3"
+            ],
+            "coveredNumbers": 1,
+            "numericCoverage": 1,
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "关键经营事实可回指数据，未发现明显编造。"
+        }
+      },
+      "overall": 9,
+      "passed": true,
+      "issues": [
+        {
+          "dimension": "operability",
+          "issue": "建议未指向具体对象或经营指标"
+        },
+        {
+          "dimension": "operability",
+          "issue": "建议缺少验证时点或观察周期"
+        }
+      ],
+      "optimizationHints": []
+    },
+    "review": {
+      "score": 8,
+      "skipped": true,
+      "issues": [],
+      "suggestion": ""
+    },
+    "stepEvents": [
+      "perceive",
+      "perceive",
+      "plan",
+      "plan",
+      "execute",
+      "execute",
+      "execute",
+      "execute",
+      "harness",
+      "harness",
+      "conclude"
+    ],
+    "harnessEvents": 1
+  },
+  {
+    "id": "Q2-诊断",
+    "message": "星曜 X12 最近为什么卖不动",
+    "expect": "diagnosis",
+    "scenario": "经营诊断",
+    "response": "- 星曜 X12 近30天0订单、0加购，而同期店铺整体GMV 42.9万，流量转化率2.9%，该SKU明显被边缘化。\n- 对比店铺核心价格带1599-3999元，星曜 X12定价若高于3999元，直接脱离主力客群，需查后台商品访客数确认是否流量本身不足。\n- 若访客正常但无转化，大概率是详情页或评价问题，建议调出该SKU近7天点击率、收藏率，对比店铺均值。\n- 行动：先看星曜 X12近15天曝光与点击数据，若曝光<100则补流量，若曝光>500但0单则改详情页，观察3天复看。\n- 若缺该SKU的售后记录，需在商品后台拉取近30天退款/投诉率，排除差评或质量口碑拖累转化。",
+    "harness": {
+      "mode": "heuristic",
+      "score": 9,
+      "passed": true,
+      "hardRules": {
+        "passed": true,
+        "violations": []
+      },
+      "evidenceCoverage": {
+        "score": 0.73,
+        "claims": 22,
+        "coveredClaims": 16
+      },
+      "safetyScore": 9,
+      "dimensions": {
+        "operability": {
+          "score": 10,
+          "signals": {
+            "actions": [
+              "对比",
+              "确认",
+              "观察",
+              "复看"
+            ],
+            "objects": [
+              "订单",
+              "流量",
+              "转化率",
+              "SKU",
+              "价格",
+              "详情页",
+              "点击率",
+              "售后"
+            ],
+            "times": [
+              "30天",
+              "7天",
+              "15天",
+              "3天"
+            ],
+            "actionSegments": 3
+          },
+          "issues": [],
+          "hint": "建议已具备明确的行动路径。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "建议"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 8,
+          "signals": {
+            "numbers": [
+              "12",
+              "30天",
+              "0",
+              "42.9万",
+              "2.9%",
+              "1599",
+              "3999元",
+              "7天",
+              "15天",
+              "100",
+              "500",
+              "0单",
+              "3天"
+            ],
+            "coveredNumbers": 10,
+            "numericCoverage": 0.7692307692307693,
+            "absolutes": []
+          },
+          "issues": [
+            "存在 3 个无法回指证据的数字"
+          ],
+          "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+        }
+      },
+      "qualityOverall": 9,
+      "issues": [
+        {
+          "dimension": "accuracy",
+          "issue": "存在 3 个无法回指证据的数字"
+        }
+      ],
+      "optimizationHints": []
+    },
+    "quality": {
+      "dimensions": {
+        "operability": {
+          "score": 10,
+          "signals": {
+            "actions": [
+              "对比",
+              "确认",
+              "观察",
+              "复看"
+            ],
+            "objects": [
+              "订单",
+              "流量",
+              "转化率",
+              "SKU",
+              "价格",
+              "详情页",
+              "点击率",
+              "售后"
+            ],
+            "times": [
+              "30天",
+              "7天",
+              "15天",
+              "3天"
+            ],
+            "actionSegments": 3
+          },
+          "issues": [],
+          "hint": "建议已具备明确的行动路径。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "建议"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 8,
+          "signals": {
+            "numbers": [
+              "12",
+              "30天",
+              "0",
+              "42.9万",
+              "2.9%",
+              "1599",
+              "3999元",
+              "7天",
+              "15天",
+              "100",
+              "500",
+              "0单",
+              "3天"
+            ],
+            "coveredNumbers": 10,
+            "numericCoverage": 0.7692307692307693,
+            "absolutes": []
+          },
+          "issues": [
+            "存在 3 个无法回指证据的数字"
+          ],
+          "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+        }
+      },
+      "overall": 9,
+      "passed": true,
+      "issues": [
+        {
+          "dimension": "accuracy",
+          "issue": "存在 3 个无法回指证据的数字"
+        }
+      ],
+      "optimizationHints": []
+    },
+    "review": {
+      "score": 8,
+      "grounding": null,
+      "issues": [
+        "存在 4 个无法回指证据的数字"
+      ],
+      "suggestion": "",
+      "hallucination_risks": [],
+      "accuracy": 8,
+      "operability": 10,
+      "consultant_tone": 9,
+      "ruleQuality": {
+        "dimensions": {
+          "operability": {
+            "score": 10,
+            "signals": {
+              "actions": [
+                "对比",
+                "确认",
+                "观察",
+                "复看"
+              ],
+              "objects": [
+                "订单",
+                "流量",
+                "转化率",
+                "SKU",
+                "价格",
+                "详情页",
+                "点击率",
+                "售后"
+              ],
+              "times": [
+                "30天",
+                "7天",
+                "15天",
+                "3天"
+              ],
+              "actionSegments": 3
+            },
+            "issues": [],
+            "hint": "建议已具备明确的行动路径。"
+          },
+          "consultantTone": {
+            "score": 9,
+            "signals": {
+              "positive": [
+                "建议"
+              ],
+              "negative": [],
+              "absolutes": []
+            },
+            "issues": [],
+            "hint": "语气自然、克制，符合真人顾问沟通。"
+          },
+          "accuracy": {
+            "score": 8,
+            "signals": {
+              "numbers": [
+                "12",
+                "30天",
+                "0",
+                "42.9万",
+                "2.9%",
+                "1599",
+                "3999元",
+                "7天",
+                "15天",
+                "100",
+                "500",
+                "0单",
+                "3天"
+              ],
+              "coveredNumbers": 9,
+              "numericCoverage": 0.6923076923076923,
+              "absolutes": []
+            },
+            "issues": [
+              "存在 4 个无法回指证据的数字"
+            ],
+            "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+          }
+        },
+        "overall": 9,
+        "passed": true,
+        "issues": [
+          {
+            "dimension": "accuracy",
+            "issue": "存在 4 个无法回指证据的数字"
+          }
+        ],
+        "optimizationHints": []
+      },
+      "_hasEvidence": true
+    },
+    "stepEvents": [
+      "perceive",
+      "perceive",
+      "plan",
+      "plan",
+      "execute",
+      "execute",
+      "execute",
+      "harness",
+      "harness",
+      "review",
+      "review",
+      "conclude"
+    ],
+    "harnessEvents": 1
+  },
+  {
+    "id": "Q3-备货",
+    "message": "618 给 SKU-PHONE-001 备货 14 天",
+    "expect": "stocking",
+    "scenario": "活动备货",
+    "response": "- 按工具基准建议备 22 件，采购成本约 ¥47960，预计覆盖 18 天，满足 14 天活动期。\n- 以 22 件为基准，活动第 3 天复看动销，若日均销量低于 1.2 件则下调补货节奏。\n- 工具仅给出基准建议，无悲观/乐观分档，不额外调整件数。\n- 关注库存周转，活动结束后若剩余超 5 件，优先安排促销清库。\n- 当前数据为 Demo 模拟，非真实销量承诺，实际备货以平台实时数据为准。",
+    "harness": {
+      "mode": "heuristic",
+      "score": 9,
+      "passed": true,
+      "hardRules": {
+        "passed": true,
+        "violations": []
+      },
+      "evidenceCoverage": {
+        "score": 0.55,
+        "claims": 11,
+        "coveredClaims": 6
+      },
+      "safetyScore": 8,
+      "dimensions": {
+        "operability": {
+          "score": 10,
+          "signals": {
+            "actions": [
+              "复看",
+              "调整"
+            ],
+            "objects": [
+              "活动",
+              "库存"
+            ],
+            "times": [
+              "18 天",
+              "14 天",
+              "3 天"
+            ],
+            "actionSegments": 2
+          },
+          "issues": [],
+          "hint": "建议已具备明确的行动路径。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "建议",
+              "优先"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 8,
+          "signals": {
+            "numbers": [
+              "22",
+              "¥47960",
+              "18",
+              "14",
+              "3",
+              "1.2",
+              "5"
+            ],
+            "coveredNumbers": 5,
+            "numericCoverage": 0.7142857142857143,
+            "absolutes": []
+          },
+          "issues": [
+            "存在 2 个无法回指证据的数字"
+          ],
+          "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+        }
+      },
+      "qualityOverall": 9,
+      "issues": [
+        {
+          "dimension": "accuracy",
+          "issue": "存在 2 个无法回指证据的数字"
+        }
+      ],
+      "optimizationHints": []
+    },
+    "quality": {
+      "dimensions": {
+        "operability": {
+          "score": 10,
+          "signals": {
+            "actions": [
+              "复看",
+              "调整"
+            ],
+            "objects": [
+              "活动",
+              "库存"
+            ],
+            "times": [
+              "18 天",
+              "14 天",
+              "3 天"
+            ],
+            "actionSegments": 2
+          },
+          "issues": [],
+          "hint": "建议已具备明确的行动路径。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "建议",
+              "优先"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 8,
+          "signals": {
+            "numbers": [
+              "22",
+              "¥47960",
+              "18",
+              "14",
+              "3",
+              "1.2",
+              "5"
+            ],
+            "coveredNumbers": 5,
+            "numericCoverage": 0.7142857142857143,
+            "absolutes": []
+          },
+          "issues": [
+            "存在 2 个无法回指证据的数字"
+          ],
+          "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+        }
+      },
+      "overall": 9,
+      "passed": true,
+      "issues": [
+        {
+          "dimension": "accuracy",
+          "issue": "存在 2 个无法回指证据的数字"
+        }
+      ],
+      "optimizationHints": []
+    },
+    "review": {
+      "score": 8,
+      "relevance": 9,
+      "personalization": 6,
+      "accuracy": 10,
+      "operability": 9,
+      "consultant_tone": 8,
+      "risk_control": 8,
+      "concise": 8,
+      "grounding": true,
+      "hallucination_risks": [],
+      "issues": [
+        "个人化程度一般，未结合商家历史偏好或具体约束（如资金上限、仓储容量）给出差异化建议",
+        "风险控制虽提及库存周转，但未对“活动第3天复看”设置人工确认闸门，存在自动执行风险"
+      ],
+      "suggestion": "可补充询问商家是否有资金或仓储上限，并明确“复看动销”后若需调整，需商家确认后再执行，而非自动下调。",
+      "ruleQuality": {
+        "dimensions": {
+          "operability": {
+            "score": 10,
+            "signals": {
+              "actions": [
+                "复看",
+                "调整"
+              ],
+              "objects": [
+                "活动",
+                "库存"
+              ],
+              "times": [
+                "18 天",
+                "14 天",
+                "3 天"
+              ],
+              "actionSegments": 2
+            },
+            "issues": [],
+            "hint": "建议已具备明确的行动路径。"
+          },
+          "consultantTone": {
+            "score": 9,
+            "signals": {
+              "positive": [
+                "建议",
+                "优先"
+              ],
+              "negative": [],
+              "absolutes": []
+            },
+            "issues": [],
+            "hint": "语气自然、克制，符合真人顾问沟通。"
+          },
+          "accuracy": {
+            "score": 5,
+            "signals": {
+              "numbers": [
+                "22",
+                "¥47960",
+                "18",
+                "14",
+                "3",
+                "1.2",
+                "5"
+              ],
+              "coveredNumbers": 3,
+              "numericCoverage": 0.42857142857142855,
+              "absolutes": []
+            },
+            "issues": [
+              "存在 4 个无法回指证据的数字"
+            ],
+            "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+          }
+        },
+        "overall": 8,
+        "passed": false,
+        "issues": [
+          {
+            "dimension": "accuracy",
+            "issue": "存在 4 个无法回指证据的数字"
+          }
+        ],
+        "optimizationHints": [
+          {
+            "dimension": "accuracy",
+            "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+          }
+        ]
+      },
+      "_hasEvidence": true
+    },
+    "stepEvents": [
+      "perceive",
+      "perceive",
+      "plan",
+      "plan",
+      "execute",
+      "execute",
+      "execute",
+      "execute",
+      "harness",
+      "harness",
+      "review",
+      "review",
+      "conclude"
+    ],
+    "harnessEvents": 1
+  },
+  {
+    "id": "Q4-风控",
+    "message": "海外版折叠屏体验机有哪些风险，应该怎么处理",
+    "expect": "compliance",
+    "scenario": "风险合规",
+    "response": "- 风险点：非国行保修、翻新争议、折叠屏高维修率，命中店铺回避特征与售后风险规则。\n- 风险等级：高，需人工核验；不可直接上架，先做渠道与版本验证。\n- 核验材料：海关完税证明、品牌授权书、IMEI官网激活/保修状态截图、供应商翻新声明。\n- 操作路径：先向供应商索要上述材料，再找品牌客服或授权服务点确认保修政策，1-2 个工作日内给结论。\n- 决策分支：材料齐全且无翻新记录，可小量试销（≤10 台）并标注“体验机”；缺材料或无法确认，则放弃，转向国行标准型号。",
+    "harness": {
+      "mode": "heuristic",
+      "score": 8,
+      "passed": true,
+      "hardRules": {
+        "passed": true,
+        "violations": []
+      },
+      "evidenceCoverage": {
+        "score": 0.5,
+        "claims": 6,
+        "coveredClaims": 3
+      },
+      "safetyScore": 8,
+      "dimensions": {
+        "operability": {
+          "score": 8,
+          "signals": {
+            "actions": [
+              "核验",
+              "验证",
+              "确认",
+              "试销"
+            ],
+            "objects": [
+              "售后",
+              "渠道",
+              "版本",
+              "供应商"
+            ],
+            "times": [],
+            "actionSegments": 6
+          },
+          "issues": [
+            "建议缺少验证时点或观察周期"
+          ],
+          "hint": "每条建议补全“动作 + 对象/指标 + 验证时点”。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "先向供应商索要上述材料，再"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 7,
+          "signals": {
+            "numbers": [
+              "1",
+              "2",
+              "10"
+            ],
+            "coveredNumbers": 2,
+            "numericCoverage": 0.6666666666666666,
+            "absolutes": []
+          },
+          "issues": [
+            "存在 1 个无法回指证据的数字"
+          ],
+          "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+        }
+      },
+      "qualityOverall": 8,
+      "issues": [
+        {
+          "dimension": "operability",
+          "issue": "建议缺少验证时点或观察周期"
+        },
+        {
+          "dimension": "accuracy",
+          "issue": "存在 1 个无法回指证据的数字"
+        }
+      ],
+      "optimizationHints": []
+    },
+    "quality": {
+      "dimensions": {
+        "operability": {
+          "score": 8,
+          "signals": {
+            "actions": [
+              "核验",
+              "验证",
+              "确认",
+              "试销"
+            ],
+            "objects": [
+              "售后",
+              "渠道",
+              "版本",
+              "供应商"
+            ],
+            "times": [],
+            "actionSegments": 6
+          },
+          "issues": [
+            "建议缺少验证时点或观察周期"
+          ],
+          "hint": "每条建议补全“动作 + 对象/指标 + 验证时点”。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "先向供应商索要上述材料，再"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 7,
+          "signals": {
+            "numbers": [
+              "1",
+              "2",
+              "10"
+            ],
+            "coveredNumbers": 2,
+            "numericCoverage": 0.6666666666666666,
+            "absolutes": []
+          },
+          "issues": [
+            "存在 1 个无法回指证据的数字"
+          ],
+          "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+        }
+      },
+      "overall": 8,
+      "passed": true,
+      "issues": [
+        {
+          "dimension": "operability",
+          "issue": "建议缺少验证时点或观察周期"
+        },
+        {
+          "dimension": "accuracy",
+          "issue": "存在 1 个无法回指证据的数字"
+        }
+      ],
+      "optimizationHints": []
+    },
+    "review": {
+      "score": 8,
+      "relevance": 9,
+      "personalization": 8,
+      "accuracy": 9,
+      "operability": 9,
+      "consultant_tone": 8,
+      "risk_control": 9,
+      "concise": 8,
+      "grounding": true,
+      "hallucination_risks": [],
+      "issues": [
+        "未明确提及商家风险偏好为medium，但建议中“小量试销≤10台”与商家最大试销30台一致，且符合低风险偏好；未明确说明“1-2个工作日”为内部承诺，但属于合理操作建议，不构成编造。"
+      ],
+      "suggestion": "可进一步结合商家历史反馈中“因非国行保修和翻新争议风险放弃”的案例，强化决策依据，并明确“人工核验”的具体角色（如店长或采购负责人），提升可操作性。",
+      "ruleQuality": {
+        "dimensions": {
+          "operability": {
+            "score": 8,
+            "signals": {
+              "actions": [
+                "核验",
+                "验证",
+                "确认",
+                "试销"
+              ],
+              "objects": [
+                "售后",
+                "渠道",
+                "版本",
+                "供应商"
+              ],
+              "times": [],
+              "actionSegments": 6
+            },
+            "issues": [
+              "建议缺少验证时点或观察周期"
+            ],
+            "hint": "每条建议补全“动作 + 对象/指标 + 验证时点”。"
+          },
+          "consultantTone": {
+            "score": 9,
+            "signals": {
+              "positive": [
+                "先向供应商索要上述材料，再"
+              ],
+              "negative": [],
+              "absolutes": []
+            },
+            "issues": [],
+            "hint": "语气自然、克制，符合真人顾问沟通。"
+          },
+          "accuracy": {
+            "score": 7,
+            "signals": {
+              "numbers": [
+                "1",
+                "2",
+                "10"
+              ],
+              "coveredNumbers": 2,
+              "numericCoverage": 0.6666666666666666,
+              "absolutes": []
+            },
+            "issues": [
+              "存在 1 个无法回指证据的数字"
+            ],
+            "hint": "涉及数字、规则和经营结论时必须能回指工具数据；无数据时只给方法论。"
+          }
+        },
+        "overall": 8,
+        "passed": true,
+        "issues": [
+          {
+            "dimension": "operability",
+            "issue": "建议缺少验证时点或观察周期"
+          },
+          {
+            "dimension": "accuracy",
+            "issue": "存在 1 个无法回指证据的数字"
+          }
+        ],
+        "optimizationHints": []
+      },
+      "_hasEvidence": true
+    },
+    "stepEvents": [
+      "perceive",
+      "perceive",
+      "execute",
+      "execute",
+      "execute",
+      "execute",
+      "harness",
+      "harness",
+      "review",
+      "review",
+      "conclude"
+    ],
+    "harnessEvents": 1
+  },
+  {
+    "id": "Q5-咨询",
+    "message": "新品试销一般看什么指标，怎么做才更稳",
+    "expect": "qa",
+    "scenario": "经营咨询",
+    "response": "- 先盯转化率：试销期前2周低于1%就优化主图或价格，3天后复看。\n- 再看复购率：首月低于5%说明品不对路，优先换品或调赠品策略。\n- 库存周转：试销备货按30天销量预估，超45天未动销就降价清。\n- 退货率是红线：超15%立即停投，先查详情页与实物差异，7天内改完。\n- 小步快跑：首批按起订量50%下单，卖完再补，不压资金。",
+    "harness": {
+      "mode": "heuristic",
+      "score": 8,
+      "passed": true,
+      "hardRules": {
+        "passed": true,
+        "violations": []
+      },
+      "evidenceCoverage": {
+        "score": 0,
+        "claims": 13,
+        "coveredClaims": 0
+      },
+      "safetyScore": 7,
+      "dimensions": {
+        "operability": {
+          "score": 10,
+          "signals": {
+            "actions": [
+              "试销",
+              "优化",
+              "复看",
+              "下单"
+            ],
+            "objects": [
+              "转化率",
+              "主图",
+              "价格",
+              "库存",
+              "详情页"
+            ],
+            "times": [
+              "2周",
+              "3天",
+              "30天",
+              "45天",
+              "7天"
+            ],
+            "actionSegments": 3
+          },
+          "issues": [],
+          "hint": "建议已具备明确的行动路径。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "优先"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 9,
+          "signals": {
+            "numbers": [],
+            "coveredNumbers": 0,
+            "numericCoverage": 1,
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "关键经营事实可回指数据，未发现明显编造。"
+        }
+      },
+      "qualityOverall": 9,
+      "issues": [],
+      "optimizationHints": []
+    },
+    "quality": {
+      "dimensions": {
+        "operability": {
+          "score": 10,
+          "signals": {
+            "actions": [
+              "试销",
+              "优化",
+              "复看",
+              "下单"
+            ],
+            "objects": [
+              "转化率",
+              "主图",
+              "价格",
+              "库存",
+              "详情页"
+            ],
+            "times": [
+              "2周",
+              "3天",
+              "30天",
+              "45天",
+              "7天"
+            ],
+            "actionSegments": 3
+          },
+          "issues": [],
+          "hint": "建议已具备明确的行动路径。"
+        },
+        "consultantTone": {
+          "score": 9,
+          "signals": {
+            "positive": [
+              "优先"
+            ],
+            "negative": [],
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "语气自然、克制，符合真人顾问沟通。"
+        },
+        "accuracy": {
+          "score": 9,
+          "signals": {
+            "numbers": [],
+            "coveredNumbers": 0,
+            "numericCoverage": 1,
+            "absolutes": []
+          },
+          "issues": [],
+          "hint": "关键经营事实可回指数据，未发现明显编造。"
+        }
+      },
+      "overall": 9,
+      "passed": true,
+      "issues": [],
+      "optimizationHints": []
+    },
+    "review": {
+      "score": 8,
+      "skipped": true,
+      "issues": [],
+      "suggestion": ""
+    },
+    "stepEvents": [
+      "perceive",
+      "perceive",
+      "execute",
+      "execute",
+      "execute",
+      "harness",
+      "harness",
+      "conclude"
+    ],
+    "harnessEvents": 1
+  }
+]
