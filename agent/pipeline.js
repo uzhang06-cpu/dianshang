@@ -58,6 +58,7 @@ async function runAgent({ socket, message, history, summary, identity }) {
   if (perception.scenario === '功能与能力' || isCapabilityQuestion(message)) {
     const response = buildCapabilityResponse();
     emit('conclude', 'done', '已依据能力注册表说明范围与边界');
+    emitDecision('conclusion', { label: '能力边界已核验，可直接查看结论' });
     return {
       success: true, response, perception: publicPerception(perception),
       plan: { strategy: '能力说明', tools_to_use: [] }, review: { score: 10, skipped: true },
@@ -71,6 +72,7 @@ async function runAgent({ socket, message, history, summary, identity }) {
   if (perception.clarify) {
     const response = perception.clarify.question;
     emit('conclude', 'done', '需要价位段以精准选品');
+    emitDecision('conclusion', { label: '信息不足，请先补充目标价位段' });
     return {
       success: true, response, perception: publicPerception(perception),
       clarify: perception.clarify,
@@ -427,6 +429,12 @@ ${getEnabledToolsDesc()}
     } else {
       emit('conclude', 'done', review.skipped ? '快速通道，直接输出' : '质量达标，输出最终回复');
     }
+    const conclusionLabel = requiresHumanConfirmation
+      ? '结论已形成，执行前需人工确认'
+      : harnessResult.passed
+        ? (refined ? '已优化并通过复核，可作为经营参考' : '已通过复核，可作为经营参考')
+        : '结论已形成，建议结合风险提示复核';
+    emitDecision('conclusion', { label: conclusionLabel });
 
     // 摘要更新 —— P0-3 异步化：不阻塞返回，由 server.js 收到 result 后异步跑
     // 这里返回一个 lazy promise-builder，server.js 决定何时 await

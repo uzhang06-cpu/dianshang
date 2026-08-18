@@ -218,17 +218,17 @@
       background: linear-gradient(90deg, var(--gold), rgba(226,35,26,0.15));
     }
 
+    .jd-logo {
+      display: inline-block;
+      object-fit: cover;
+      background: #e2231a;
+      box-shadow: 0 8px 22px rgba(226,35,26,.18);
+    }
+
     .logo-star {
-      font-size: 24px;
-      line-height: 1;
-      margin-bottom: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       width: 44px; height: 44px;
-      background: var(--gold-dim);
+      margin-bottom: 10px;
       border-radius: 12px;
-      border: 1px solid rgba(79,110,247,0.15);
     }
 
     .logo-name {
@@ -583,35 +583,41 @@
     /* 欢迎信息 */
     .welcome-msg {
       text-align: center;
-      padding: 48px 20px 32px;
+      padding: 42px 24px 30px;
       animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .welcome-msg .welcome-icon {
-      font-size: 44px;
-      margin-bottom: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 80px; height: 80px;
-      background: linear-gradient(135deg, var(--gold-dim), rgba(16,185,129,0.07));
-      border-radius: 24px;
-      border: 1px solid rgba(79,110,247,0.12);
+      width: 76px; height: 76px;
+      margin-bottom: 22px;
+      border-radius: 22px;
+      border: 3px solid rgba(255,255,255,.86);
+      outline: 1px solid rgba(226,35,26,.1);
     }
 
     .welcome-msg h3 {
       font-family: 'Noto Serif SC', serif;
-      font-size: 21px;
+      font-size: clamp(22px, 2.4vw, 31px);
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
       letter-spacing: 0.01em;
     }
 
     .welcome-msg p {
-      font-size: 13.5px;
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 14px;
       color: var(--text-muted);
-      line-height: 1.75;
+      line-height: 1.85;
+    }
+
+    .welcome-msg .demo-badge { margin-top: 20px; }
+
+    @media (max-width: 700px) {
+      .welcome-msg { padding: 32px 12px 24px; }
+      .welcome-msg h3 { font-size: 21px; }
+      .welcome-msg p { font-size: 12.5px; }
     }
 
     /* 消息气泡 */
@@ -654,8 +660,14 @@
     }
     .msg-avatar.av-full { overflow: hidden; }   /* 消息头像裁圆角（无角标） */
     .av-full svg { width: 100%; height: 100%; display: block; }
+    .assistant-avatar-img {
+      width: 100%; height: 100%; display: block;
+      object-fit: cover; object-position: center;
+      border-radius: inherit;
+    }
 
-    .agent-avatar { color: #fff; }
+    .agent-avatar { color: #fff; overflow: visible; }
+    .agent-avatar .assistant-avatar-img { overflow: hidden; }
 
     .msg-content {
       display: flex;
@@ -983,63 +995,61 @@
     .panel-content::-webkit-scrollbar { width: 3px; }
     .panel-content::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
 
-    /* Agent 步骤 — 连线时间轴风格 */
+    /* Agent 步骤 — 清爽轻量时间轴 */
     .agent-steps {
       display: flex;
       flex-direction: column;
       position: relative;
+      padding: 2px 0 4px;
     }
 
     .agent-steps::before {
       content: '';
       position: absolute;
-      left: 15px; top: 24px; bottom: 24px;
+      left: 14px; top: 22px; bottom: 22px;
       width: 1px;
-      background: var(--border-strong);
+      background: #e5e7eb;
     }
+
+    [data-theme="dark"] .agent-steps::before { background: var(--border-strong); }
 
     .step-item {
       background: transparent;
       border: none;
-      border-radius: 0;
-      padding: 0 0 16px 40px;
-      transition: all 0.25s ease;
-      opacity: 0.35;
+      padding: 0 0 18px 39px;
+      transition: opacity 0.22s ease;
       position: relative;
     }
 
     .step-item::before {
       content: '';
       position: absolute;
-      left: 10px; top: 6px;
-      width: 11px; height: 11px;
+      left: 9px; top: 5px;
+      width: 10px; height: 10px;
       border-radius: 50%;
-      border: 2px solid var(--border-strong);
+      border: 1.5px solid #d9dee7;
       background: var(--ink-2);
-      transition: all 0.25s;
+      transition: all 0.22s;
       z-index: 1;
     }
 
-    .step-item.idle { opacity: 0.3; }
+    .step-item.idle,
+    .step-item.skipped { opacity: 0.28; }
 
-    .step-item.active {
-      opacity: 1;
-    }
+    .step-item.active { opacity: 1; }
 
     .step-item.active::before {
-      border-color: var(--gold);
-      background: var(--gold);
-      box-shadow: 0 0 0 4px var(--gold-dim), 0 2px 8px var(--gold-glow);
+      border-color: #38bdf8;
+      background: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56,189,248,.12);
     }
 
-    .step-item.done {
-      opacity: 0.85;
-    }
+    .step-item.done { opacity: 1; }
 
     .step-item.done::before {
-      border-color: var(--jade);
-      background: var(--jade);
-      box-shadow: 0 2px 6px rgba(16,185,129,0.3);
+      border-color: #2fc49a;
+      background: #2fc49a;
+      box-shadow: 0 0 0 3px rgba(47,196,154,.09);
     }
 
     .step-item:last-child { padding-bottom: 0; }
@@ -1052,13 +1062,15 @@
     }
 
     .step-icon {
+      width: 18px;
       display: inline-flex;
       align-items: center;
-      color: var(--text-muted);
-      transition: color 0.25s;
+      justify-content: center;
+      font-size: 13px;
+      filter: grayscale(.25);
     }
-    .step-item.active .step-icon { color: var(--gold); }
-    .step-item.done .step-icon { color: var(--jade); }
+    .step-item.active .step-icon,
+    .step-item.done .step-icon { filter: none; }
 
     .step-label {
       font-size: 12px;
@@ -1068,27 +1080,37 @@
     }
 
     .step-badge {
-      font-size: 10px;
-      padding: 1px 7px;
+      font-size: 9.5px;
+      padding: 2px 7px;
       border-radius: 20px;
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
     }
 
     .step-item.active .step-badge {
-      background: var(--gold-dim);
-      color: var(--gold);
+      background: rgba(56,189,248,.1);
+      color: #0284c7;
     }
 
     .step-item.done .step-badge {
-      background: var(--jade-dim);
-      color: var(--jade);
+      background: rgba(47,196,154,.1);
+      color: #159573;
     }
 
     .step-detail {
-      font-size: 11px;
+      font-size: 10.8px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
+
+    .tool-chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+    .tool-chip {
+      padding:2px 7px; border-radius:8px; font-size:9.5px;
+      color:var(--text-secondary); background:var(--ink-3); border:1px solid var(--border-light);
+    }
+    .conclusion-detail { color:var(--text-secondary); font-weight:600; }
+    .step-item.done#step-conclusion .step-detail { color:#159573; }
 
     /* 情绪卡片 */
     .emotion-card {
@@ -1419,16 +1441,9 @@
     }
 
     .auth-logo-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
       width: 60px; height: 60px;
-      background: var(--gold-dim);
       border-radius: 18px;
-      border: 1px solid rgba(79,110,247,0.18);
       margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(79,110,247,0.15);
     }
 
     .auth-school-name {
@@ -1830,7 +1845,7 @@
   <aside class="sidebar" id="sidebar">
     <button class="sidebar-close" aria-label="关闭菜单" onclick="closeAllDrawers()"><svg class="icon icon-md"><use href="#i-x"/></svg></button>
     <div class="sidebar-logo">
-      <div class="logo-star">京</div>
+      <img class="jd-logo logo-star" src="/jd-logo.ico" alt="京东">
       <div class="logo-name" id="schoolName">星海手机数码专营店</div>
       <div class="logo-sub">手机商家经营助手</div>
       <div class="demo-badge">免登录 Demo</div>
@@ -1884,7 +1899,7 @@
     <header class="chat-header">
       <div class="chat-header-left">
         <button class="hamburger" id="hamburgerBtn" aria-label="折叠/展开侧栏" onclick="toggleSidebar()"><svg class="icon icon-lg"><use href="#i-menu"/></svg></button>
-        <div class="agent-avatar av-full"><svg viewBox="0 0 40 40"><use href="#av-robot"/></svg></div>
+        <div class="agent-avatar av-full"><img class="assistant-avatar-img" src="/agent-avatar.png" alt="京营智选助手"></div>
         <div class="agent-info">
           <h2>京营智选 · 商家经营助手</h2>
           <p>选品 · 诊断 · 备货 · 风控 · 经营咨询，越用越懂你的店</p>
@@ -1902,20 +1917,19 @@
       <div class="mab-steps" id="mabSteps">
         <span class="mab-dot" data-step="intent"></span>
         <span class="mab-dot" data-step="memory"></span>
-        <span class="mab-dot" data-step="route"></span>
-        <span class="mab-dot" data-step="planning"></span>
-        <span class="mab-dot" data-step="tools"></span>
+        <span class="mab-dot" data-step="execution"></span>
         <span class="mab-dot" data-step="quality"></span>
+        <span class="mab-dot" data-step="conclusion"></span>
       </div>
       <span style="font-size:11px;color:var(--text-muted)">AI 决策过程 ›</span>
     </div>
 
     <div class="chat-messages" id="chatMessages">
       <div class="welcome-msg">
-        <span class="welcome-icon">京</span>
-        <h3>你的手机经营助手，选品是我最擅长的</h3>
-        <p>选品、经营诊断、活动备货、风险合规都能聊——我结合店铺画像与经营数据给建议<br>
-        选品会从商品库召回可对比的候选，其余问题也照常答，越用越懂你的店</p>
+        <img class="jd-logo welcome-icon" src="/jd-logo.ico" alt="京东">
+        <h3>你的经营助手，选品是我最擅长的</h3>
+        <p>选品、经营诊断、活动备货、风险合规都能聊——我会结合店铺画像与经营数据给出建议<br>
+        选品从商品库召回可对比候选，其他经营问题也照常解答，越用越懂你的店</p>
         <div class="demo-badge">答辩演示 · Mock数据</div>
       </div>
       <div class="date-divider" id="startDivider">今天</div>
@@ -1979,17 +1993,16 @@
   <aside class="agent-panel" id="agentPanel">
     <div class="panel-header">
       <button class="sidebar-close" aria-label="关闭分析面板" onclick="closeAllDrawers()"><svg class="icon icon-md"><use href="#i-x"/></svg></button>
-      <div class="panel-title"><svg class="icon icon-md"><use href="#i-brain"/></svg> AI 决策过程</div>
-      <div class="panel-sub">可审计步骤摘要 · 不展示模型原始 CoT</div>
+      <div class="panel-title">◌ Agent 思维链</div>
+      <div class="panel-sub">实时展示 AI 决策过程</div>
     </div>
     <div class="panel-content">
       <div class="agent-steps" id="agentSteps">
-        <div class="step-item idle" id="step-intent"><div class="step-header"><span class="step-icon"><svg class="icon icon-sm"><use href="#i-target"/></svg></span><span class="step-label">意图识别</span><span class="step-badge">等待</span></div><div class="step-detail">识别选品目标与经营约束</div></div>
-        <div class="step-item idle" id="step-memory"><div class="step-header"><span class="step-icon"><svg class="icon icon-sm"><use href="#i-brain"/></svg></span><span class="step-label">记忆命中</span><span class="step-badge">等待</span></div><div class="step-detail">读取商家画像与长期偏好</div></div>
-        <div class="step-item idle" id="step-route"><div class="step-header"><span class="step-icon"><svg class="icon icon-sm"><use href="#i-route"/></svg></span><span class="step-label">场景路由</span><span class="step-badge">等待</span></div><div class="step-detail">选择选品、诊断或经营链路</div></div>
-        <div class="step-item idle" id="step-planning"><div class="step-header"><span class="step-icon"><svg class="icon icon-sm"><use href="#i-map"/></svg></span><span class="step-label">规划执行</span><span class="step-badge">等待</span></div><div class="step-detail">拆解任务并执行评估</div></div>
-        <div class="step-item idle" id="step-tools"><div class="step-header"><span class="step-icon"><svg class="icon icon-sm"><use href="#i-gear"/></svg></span><span class="step-label">工具调用</span><span class="step-badge">等待</span></div><div class="step-detail">调用经营指标、商品与风险数据</div></div>
-        <div class="step-item idle" id="step-quality"><div class="step-header"><span class="step-icon"><svg class="icon icon-sm"><use href="#i-shield-check"/></svg></span><span class="step-label">Harness 质检</span><span class="step-badge">等待</span></div><div class="step-detail">校验证据、风险与推荐完整性</div></div>
+        <div class="step-item idle" id="step-intent"><div class="step-header"><span class="step-icon">🎯</span><span class="step-label">意图识别</span><span class="step-badge">等待</span></div><div class="step-detail">识别需求、场景与经营约束</div></div>
+        <div class="step-item idle" id="step-memory"><div class="step-header"><span class="step-icon">🧠</span><span class="step-label">画像记忆</span><span class="step-badge">等待</span></div><div class="step-detail">匹配商家画像与长期偏好</div></div>
+        <div class="step-item idle" id="step-execution"><div class="step-header"><span class="step-icon">⚡</span><span class="step-label">规划与执行</span><span class="step-badge">等待</span></div><div class="step-detail">制定计划并调用经营工具</div></div>
+        <div class="step-item idle" id="step-quality"><div class="step-header"><span class="step-icon">🔎</span><span class="step-label">质量复核</span><span class="step-badge">等待</span></div><div class="step-detail">核对证据、风险与建议质量</div></div>
+        <div class="step-item idle" id="step-conclusion"><div class="step-header"><span class="step-icon">✅</span><span class="step-label">最终定论</span><span class="step-badge">等待</span></div><div class="step-detail">汇总判断并输出最终建议</div></div>
       </div>
 
       <div class="emotion-card" id="emotionCard" style="display:none">
@@ -2008,7 +2021,7 @@
 <div id="authModal" class="auth-overlay" style="display:none" aria-hidden="true">
   <div class="auth-card">
     <div class="auth-logo">
-      <div class="auth-logo-icon">京</div>
+      <img class="jd-logo auth-logo-icon" src="/jd-logo.ico" alt="京东">
       <div id="schoolName2" class="auth-school-name">京营智选</div>
       <div class="auth-subtitle">商家智能选品助手 · 经营工作台</div>
       <div class="demo-badge">答辩演示 · Mock数据</div>
@@ -2329,7 +2342,7 @@ async function createNewSession() {
     const msgs = document.getElementById('chatMessages');
     msgs.innerHTML = `
       <div class="welcome-msg">
-        <span class="welcome-icon">京</span>
+        <img class="jd-logo welcome-icon" src="/jd-logo.ico" alt="京东">
         <h3>新的经营对话已开启</h3>
         <p>聊选品、诊断、备货、风控或经营方法都可以，我结合你的店铺数据来答</p>
       </div>
@@ -2368,7 +2381,7 @@ async function selectSession(id) {
 
     msgs.innerHTML = `
       <div class="welcome-msg">
-        <span class="welcome-icon">🌟</span>
+        <img class="jd-logo welcome-icon" src="/jd-logo.ico" alt="京东">
         <h3>正在查看：${data.title || '咨询会话'}</h3>
         <p>创建于 ${data.createdAt ? new Date(data.createdAt).toLocaleString() : '-'}</p>
       </div>
@@ -2464,7 +2477,7 @@ function renderProfileSuggestions(suggestions) {
     const wrap = document.createElement('div');
     wrap.className = 'message bot';
     wrap.innerHTML = `
-      <div class="msg-avatar av-full"><svg viewBox="0 0 40 40"><use href="#av-robot"/></svg></div>
+      <div class="msg-avatar av-full"><img class="assistant-avatar-img" src="/agent-avatar.png" alt="京营智选助手"></div>
       <div class="msg-content">
         <span class="scenario-badge search">画像建议 · 待确认</span>
         <div class="msg-bubble profile-suggestion">
@@ -2671,8 +2684,11 @@ function queueStepUpdate(step, status, label, data) {
   stepUiState.set(step, state);
 }
 
-// 仅映射真正对应可审计步骤的 agent_step；execute/review/conclude 不再覆盖工具/Harness结果。
-const legacyStepMap = { perceive: 'intent', plan: 'planning', harness: 'quality', confirm: 'quality' };
+// 将后端细粒度阶段收束为面向商家的五个决策环节。
+const legacyStepMap = {
+  perceive: 'intent', plan: 'execution',
+  harness: 'quality', confirm: 'quality', conclude: 'conclusion'
+};
 socket.on('agent_step', ({ step, status, label, data }) => {
   const mapped = legacyStepMap[step];
   if (mapped) queueStepUpdate(mapped, status, label, data);
@@ -2680,8 +2696,9 @@ socket.on('agent_step', ({ step, status, label, data }) => {
 
 // 新协议：只展示可审计的决策摘要，不渲染 rawCoT/reasoning/chainOfThought。
 const decisionPhaseMap = {
-  perception: 'intent', memory: 'memory', route: 'route', plan: 'planning',
-  tools: 'tools', tool_results: 'tools', harness: 'quality'
+  perception: 'intent', route: 'intent', memory: 'memory',
+  plan: 'execution', tools: 'execution', tool_results: 'execution',
+  harness: 'quality', conclusion: 'conclusion'
 };
 socket.on('decision_update', (event = {}) => {
   const payload = event.payload || event;
@@ -2695,24 +2712,35 @@ socket.on('decision_update', (event = {}) => {
     let stepData = item.data;
     if (rawStep === 'perception' && item.perception) {
       const p = item.perception;
-      safeLabel = `${p.scenario || '经营问答'} · ${p.category || '待识别品类'}`;
+      safeLabel = `${p.scenario || '经营问答'} · ${p.goal || p.category || '需求已识别'}`;
       updateEmotionCard(p);
     } else if (rawStep === 'memory') {
-      safeLabel = item.label || (item.available ? '已命中商家画像 + 会话记忆' : '已读取商家画像与长期偏好');
-      stepData = item.summary ? { chips: ['商家画像 ✓', '会话记忆'], full: item.summary } : { chips: ['商家画像 ✓'] };
+      safeLabel = item.available ? '已命中商家画像与长期偏好' : '本轮未命中可复用偏好';
+      stepData = item.available && item.summary
+        ? { chips: ['画像已应用'], full: item.summary }
+        : null;
     } else if (rawStep === 'route' && item.route) {
-      safeLabel = item.route.label || item.route.name || '已匹配经营流程';
+      safeLabel = `已识别为${item.route.label || item.route.name || '经营分析'}场景`;
     } else if (rawStep === 'plan' && item.plan) {
-      safeLabel = item.plan.strategy || `计划调用 ${(item.plan.tools || []).length} 个经营工具`;
+      const toolNames = item.plan.tools || item.plan.tools_to_use || [];
+      safeLabel = item.plan.strategy || '已制定经营分析计划';
+      stepData = toolNames.length ? { tools: toolNames } : null;
     } else if (rawStep === 'tools') {
-      safeLabel = `已选择 ${(item.tools || []).length} 个工具${item.requiresHumanConfirmation ? ' · 需人工确认' : ''}`;
+      const toolNames = (item.tools || []).map(tool => tool.name || tool).filter(Boolean);
+      safeLabel = toolNames.length ? `计划并行调用 ${toolNames.length} 个工具` : '无需调用外部工具，直接分析';
+      stepData = { tools: toolNames };
     } else if (rawStep === 'tool_results') {
-      const ok = (item.tools || []).filter(t => t.success).length;
-      safeLabel = `${ok}/${(item.tools || []).length} 个工具返回有效数据`;
+      const tools = item.tools || [];
+      const ok = tools.filter(t => t.success).length;
+      safeLabel = tools.length ? `${ok}/${tools.length} 个工具返回有效数据` : '本轮无需调用工具';
+      stepData = { tools: tools.map(t => t.name).filter(Boolean) };
     } else if (rawStep === 'harness' && item.harness) {
-      safeLabel = `规则质检 ${item.harness.score ?? '-'} / 10 · ${item.harness.passed ? '通过' : '需复核'}${item.requiresHumanConfirmation ? ' · 人工确认闸门' : ''}`;
+      safeLabel = `质检 ${item.harness.score ?? '-'} / 10 · ${item.harness.passed ? '建议可用' : '建议复核'}${item.requiresHumanConfirmation ? ' · 需人工确认' : ''}`;
+    } else if (rawStep === 'conclusion') {
+      safeLabel = item.label || '已形成最终建议';
     }
-    queueStepUpdate(step, 'done', safeLabel || '决策步骤已更新', stepData);
+    const status = rawStep === 'memory' && !item.available ? 'skipped' : 'done';
+    queueStepUpdate(step, status, safeLabel || '决策步骤已更新', stepData);
   });
 });
 
@@ -2737,7 +2765,7 @@ function createBotBubble(withBadge) {
   div.className = 'message bot';
   const badge = withBadge ? scenarioMap[stream.perception?.scenario] : null;
   div.innerHTML = `
-    <div class="msg-avatar av-full"><svg viewBox="0 0 40 40"><use href="#av-robot"/></svg></div>
+    <div class="msg-avatar av-full"><img class="assistant-avatar-img" src="/agent-avatar.png" alt="京营智选助手"></div>
     <div class="msg-content">
       ${badge ? `<span class="scenario-badge ${badge.class}">${badge.label}</span>` : ''}
       <div class="msg-bubble" data-streaming="1"></div>
@@ -2994,7 +3022,7 @@ function addBotMessage(text, perception, shouldScroll = true) {
   const div = document.createElement('div');
   div.className = 'message bot';
   div.innerHTML = `
-    <div class="msg-avatar av-full"><svg viewBox="0 0 40 40"><use href="#av-robot"/></svg></div>
+    <div class="msg-avatar av-full"><img class="assistant-avatar-img" src="/agent-avatar.png" alt="京营智选助手"></div>
     <div class="msg-content">
       ${badge ? `<span class="scenario-badge ${badge.class}">${badge.label}</span>` : ''}
       <div class="msg-bubble">${formatBotText(text)}</div>
@@ -3014,7 +3042,7 @@ function renderClarifyChips(clarify) {
     `<button class="quick-btn" style="display:inline-block;width:auto;margin:4px 6px 0 0" onclick="quickSend('${String(o).replace(/'/g, "\\'")}')">${escapeHtml(String(o))}</button>`
   ).join('');
   wrap.innerHTML = `
-    <div class="msg-avatar av-full"><svg viewBox="0 0 40 40"><use href="#av-robot"/></svg></div>
+    <div class="msg-avatar av-full"><img class="assistant-avatar-img" src="/agent-avatar.png" alt="京营智选助手"></div>
     <div class="msg-content">
       <div class="msg-bubble">
         <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">选一个价位段，我立刻按它筛：</div>
@@ -3060,7 +3088,7 @@ function addTypingIndicator() {
   div.id = 'typingIndicator';
   div.className = 'message bot';
   div.innerHTML = `
-    <div class="msg-avatar av-full"><svg viewBox="0 0 40 40"><use href="#av-robot"/></svg></div>
+    <div class="msg-avatar av-full"><img class="assistant-avatar-img" src="/agent-avatar.png" alt="京营智选助手"></div>
     <div class="msg-content" style="flex:1">
       <div class="typing-indicator">
         <div class="dots">
@@ -3091,29 +3119,30 @@ function removeTypingIndicator() {
 
 // ─── Agent 步骤 UI ────────────────────────────────────────────
 const stepConfig = {
-  intent:   { icon: 'i-target', label: '意图识别' },
-  memory:   { icon: 'i-brain', label: '记忆命中' },
-  route:    { icon: 'i-route', label: '场景路由' },
-  planning: { icon: 'i-map', label: '规划执行' },
-  tools:    { icon: 'i-gear', label: '工具调用' },
-  quality:  { icon: 'i-shield-check', label: 'Harness 质检' }
+  intent:     { emoji: '🎯', label: '意图识别' },
+  memory:     { emoji: '🧠', label: '画像记忆' },
+  execution:  { emoji: '⚡', label: '规划与执行' },
+  quality:    { emoji: '🔎', label: '质量复核' },
+  conclusion: { emoji: '✅', label: '最终定论' }
 };
 
 function updateStep(step, status, label, data) {
   const el = document.getElementById(`step-${step}`);
   if (!el) return;
 
-  el.className = `step-item ${status === 'running' ? 'active' : status === 'done' ? 'done' : 'idle'}`;
+  const visualStatus = status === 'running' ? 'active' : status === 'done' ? 'done' : status === 'skipped' ? 'skipped' : 'idle';
+  el.className = `step-item ${visualStatus}`;
 
   const cfg = stepConfig[step];
   if (!cfg) return;
-  const badgeIcon = status === 'running'
-    ? '<span class="spin">⟳</span> '
-    : (status === 'done' ? '<svg class="icon" style="width:11px;height:11px"><use href="#i-check"/></svg> ' : '');
-  const badgeText = status === 'running' ? '运行中' : status === 'done' ? '完成' : '等待';
+  const badgeIcon = status === 'running' ? '<span class="spin">⟳</span> ' : status === 'done' ? '✓ ' : '';
+  const badgeText = status === 'running' ? '进行中' : status === 'done' ? '完成' : status === 'skipped' ? '未命中' : '等待';
 
-  // 记忆命中：短状态 + 可展开完整摘要（drill-down），不再倒整段
-  let detailHtml = `<div class="step-detail">${label}</div>`;
+  let detailHtml = `<div class="step-detail${step === 'conclusion' ? ' conclusion-detail' : ''}">${escapeHtml(label || '')}</div>`;
+  if (data && Array.isArray(data.tools) && data.tools.length) {
+    detailHtml += `<div class="tool-chips">${data.tools.map(name => `<span class="tool-chip">${escapeHtml(friendlyToolName(name))}</span>`).join('')}</div>`;
+  }
+  // 记忆命中：短状态 + 可展开完整摘要
   if (step === 'memory' && data && data.full) {
     const chips = (data.chips || []).map(c => `<span class="mem-chip">${escapeHtml(c)}</span>`).join('');
     detailHtml = `
@@ -3127,7 +3156,7 @@ function updateStep(step, status, label, data) {
 
   el.innerHTML = `
     <div class="step-header">
-      <span class="step-icon"><svg class="icon icon-sm"><use href="#${cfg.icon}"/></svg></span>
+      <span class="step-icon">${cfg.emoji}</span>
       <span class="step-label">${cfg.label}</span>
       <span class="step-badge">${badgeIcon}${badgeText}</span>
     </div>
@@ -3141,6 +3170,15 @@ function updateStep(step, status, label, data) {
   syncMobileStepDot(step, status);
 }
 
+function friendlyToolName(name) {
+  const names = {
+    get_merchant_profile: '商家画像', get_business_metrics: '经营指标',
+    get_platform_trends: '平台趋势', search_product_pool: '商品池',
+    check_product_risk: '商品风险', estimate_stock_plan: '备货测算'
+  };
+  return names[name] || String(name || '').replace(/_/g, ' ');
+}
+
 function toggleMemFull(btn) {
   const full = btn.parentElement.querySelector('.mem-full');
   const open = btn.getAttribute('aria-expanded') === 'true';
@@ -3151,7 +3189,7 @@ function toggleMemFull(btn) {
 
 function activateSteps() {
   stepUiState.clear();
-  ['intent', 'memory', 'route', 'planning', 'tools', 'quality'].forEach(s => {
+  ['intent', 'memory', 'execution', 'quality', 'conclusion'].forEach(s => {
     const el = document.getElementById(`step-${s}`);
     if (el) el.className = 'step-item idle';
   });
@@ -3475,7 +3513,7 @@ function clearHistory() {
   const msgs = document.getElementById('chatMessages');
   msgs.innerHTML = `
     <div class="welcome-msg">
-      <span class="welcome-icon">京</span>
+      <img class="jd-logo welcome-icon" src="/jd-logo.ico" alt="京东">
       <h3>经营分析已清空</h3>
       <p>输入新的选品或经营问题，重新开始分析</p>
     </div>
